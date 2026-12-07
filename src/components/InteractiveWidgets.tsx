@@ -483,19 +483,20 @@ export const VestitudeCrmWidget: React.FC = () => {
           <span className="inline-block w-2 h-2 bg-[#FF9900]" />
           VESTITUDE · CTO ACHIEVEMENTS
         </span>
-        <div className="flex flex-wrap font-mono text-[9.5px] uppercase border border-[var(--line-strong)]">
+        <div className="grid grid-cols-1 sm:flex w-full sm:w-auto font-mono text-[9.5px] uppercase border border-[var(--line-strong)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--line-strong)]">
           {VESTITUDE_CTO_PILLARS.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`px-2.5 py-1 transition-colors border-r last:border-r-0 border-[var(--line-strong)] ${
+              className={`px-3 py-2 sm:py-1 text-left sm:text-center flex items-center justify-between sm:justify-center transition-colors ${
                 tab === item.id
                   ? 'bg-[#FF9900] text-[#141413] font-semibold'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
               }`}
             >
-              {item.tabLabel}
+              <span>{item.tabLabel}</span>
+              <span className="sm:hidden text-[10px]">{tab === item.id ? '◆' : '→'}</span>
             </button>
           ))}
         </div>
@@ -511,13 +512,13 @@ export const VestitudeCrmWidget: React.FC = () => {
           </p>
 
           {/* Key Architectural Highlights Strip */}
-          <div className="grid grid-cols-3 divide-x divide-[var(--line)] border border-[var(--line)] bg-[var(--bg-page)]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--line)] border border-[var(--line)] bg-[var(--bg-page)]">
             {active.metrics.map((m) => (
-              <div key={m.label} className="px-3 py-2">
-                <div className="font-mono text-xs font-semibold text-[var(--oracle-ink)]">
+              <div key={m.label} className="px-3 py-2 flex items-baseline justify-between sm:block gap-2">
+                <div className="font-mono text-xs font-semibold text-[var(--oracle-ink)] shrink-0">
                   {m.value}
                 </div>
-                <div className="font-mono text-[9px] uppercase tracking-[0.08em] text-[var(--text-secondary)] mt-0.5 truncate">
+                <div className="font-mono text-[9px] uppercase tracking-[0.08em] text-[var(--text-secondary)] sm:mt-0.5 text-right sm:text-left">
                   {m.label}
                 </div>
               </div>

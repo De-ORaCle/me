@@ -525,20 +525,21 @@ export const FormalPortfolio: React.FC = () => {
             </div>
 
             {/* Quiet 3-Stat Architectural Footnote */}
-            <div className="grid grid-cols-3 gap-6 pt-6 rule-t max-w-2xl">
-              <div>
-                <div className="font-display text-4xl sm:text-5xl font-black leading-none text-[var(--text-main)]">
+            <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-6 rule-t max-w-2xl">
+              <div className="min-w-0">
+                <div className="font-display text-[2rem] sm:text-5xl font-black leading-none whitespace-nowrap text-[var(--text-main)]">
                   7+ YRS
                 </div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--oracle-ink)] mt-1.5">
-                  Shipping Systems (Since 2018)
+                <div className="font-mono text-[8.5px] sm:text-[10px] uppercase tracking-[0.06em] sm:tracking-[0.12em] leading-snug text-[var(--oracle-ink)] mt-1.5">
+                  Shipping Systems{' '}
+                  <span className="whitespace-nowrap">(Since 2018)</span>
                 </div>
               </div>
-              <div>
-                <div className="font-display text-4xl sm:text-5xl font-black leading-none text-[var(--text-main)]">
+              <div className="min-w-0">
+                <div className="font-display text-[2rem] sm:text-5xl font-black leading-none whitespace-nowrap text-[var(--text-main)]">
                   90%+
                 </div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--oracle-ink)] mt-1.5">
+                <div className="font-mono text-[8.5px] sm:text-[10px] uppercase tracking-[0.06em] sm:tracking-[0.12em] leading-snug text-[var(--oracle-ink)] mt-1.5">
                   Hackathon Win Rate
                 </div>
               </div>
@@ -546,13 +547,14 @@ export const FormalPortfolio: React.FC = () => {
                 href="https://github.com/De-ORaCle"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block"
+                className="group block min-w-0"
               >
-                <div className="font-display text-4xl sm:text-5xl font-black leading-none text-[var(--text-main)] group-hover:text-[var(--oracle-ink)] transition-colors">
+                <div className="font-display text-[2rem] sm:text-5xl font-black leading-none whitespace-nowrap text-[var(--text-main)] group-hover:text-[var(--oracle-ink)] transition-colors">
                   106
                 </div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--oracle-ink)] mt-1.5">
-                  Public Repos · @De-ORaCle ↗
+                <div className="font-mono text-[8.5px] sm:text-[10px] uppercase tracking-[0.06em] sm:tracking-[0.12em] leading-snug text-[var(--oracle-ink)] mt-1.5">
+                  Public Repos ·{' '}
+                  <span className="whitespace-nowrap">@De-ORaCle ↗</span>
                 </div>
               </a>
             </div>
@@ -583,15 +585,17 @@ export const FormalPortfolio: React.FC = () => {
       <section id="work" className="rule-b">
         {/* Sticky Structural Mode Bar */}
         <div className="sticky top-11 z-30 bg-[var(--bg-page)] rule-b">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div className="flex items-baseline gap-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
-                02 ·
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight leading-none text-[var(--text-main)]">
-                SELECTED WORK
-              </h2>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--oracle-ink)]">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-3 sm:py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+            <div className="flex flex-wrap items-baseline justify-between sm:justify-start gap-x-3 gap-y-1">
+              <div className="flex items-baseline gap-2 shrink-0">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-secondary)] whitespace-nowrap">
+                  02 ·
+                </span>
+                <h2 className="font-display text-2xl sm:text-4xl font-black uppercase tracking-tight leading-none whitespace-nowrap text-[var(--text-main)]">
+                  SELECTED WORK
+                </h2>
+              </div>
+              <span className="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[var(--oracle-ink)] whitespace-nowrap">
                 {String(filteredProjects.length).padStart(2, '0')} ITEMS ·{' '}
                 {lens === 'all'
                   ? 'MASTER LEDGER'
@@ -606,7 +610,7 @@ export const FormalPortfolio: React.FC = () => {
             <div
               role="tablist"
               aria-label="Structural Portfolio View Mode"
-              className="grid grid-cols-4 sm:flex border border-[var(--line-strong)] font-mono text-[10px] uppercase tracking-[0.1em]"
+              className="grid grid-cols-4 sm:flex border border-[var(--line-strong)] font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.06em] sm:tracking-[0.1em]"
             >
               {(
                 [
@@ -624,13 +628,15 @@ export const FormalPortfolio: React.FC = () => {
                     aria-selected={active}
                     type="button"
                     onClick={() => handleSelectLens(mode.id)}
-                    className={`px-3.5 py-2 border-r last:border-r-0 border-[var(--line-strong)] transition-colors flex items-center justify-center gap-1.5 ${
+                    className={`px-1.5 sm:px-3.5 py-2 border-r last:border-r-0 border-[var(--line-strong)] transition-colors flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap ${
                       active
                         ? 'bg-[var(--bg-inverted)] text-[#FF9900] font-semibold'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--bg-inverted)] hover:text-[var(--text-inverted)]'
                     }`}
                   >
-                    <PersonaGlyph lens={mode.id} size={11} />
+                    <span className="hidden sm:inline-flex">
+                      <PersonaGlyph lens={mode.id} size={11} />
+                    </span>
                     <span>{mode.label}</span>
                   </button>
                 );
@@ -1408,30 +1414,39 @@ export const FormalPortfolio: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setExpandedExpIdx(isOpen ? null : idx)}
-                      className={`w-full text-left px-5 py-4 grid md:grid-cols-12 items-center gap-2 transition-colors ${
+                      className={`w-full text-left px-4 sm:px-5 py-4 grid md:grid-cols-12 items-center gap-1.5 md:gap-2 transition-all relative ${
                         isOpen
-                          ? 'bg-[var(--bg-inverted)] text-[var(--text-inverted)]'
+                          ? 'bg-[#FF9900]/[0.11] text-[var(--text-main)]'
                           : 'hover:bg-[var(--bg-subtle)]'
                       }`}
                     >
-                      <span className="md:col-span-3 font-mono text-[10px] uppercase tracking-[0.12em] opacity-75">
-                        {item.period}
-                      </span>
+                      {isOpen && (
+                        <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#FF9900]" />
+                      )}
 
-                      <div className="md:col-span-4 font-sans text-base font-bold flex items-center gap-2">
+                      <div className="md:col-span-3 flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-secondary)]">
+                          {item.period}
+                        </span>
+                        <span className="md:hidden font-mono text-[10px] font-semibold text-[var(--oracle-ink)] shrink-0">
+                          {isOpen ? '[−]' : '[+]'}
+                        </span>
+                      </div>
+
+                      <div className="md:col-span-4 font-sans text-base font-bold flex flex-wrap items-center gap-2 text-[var(--text-main)]">
                         <span>{item.role}</span>
                         {item.nda && (
-                          <span className="inline-flex items-center font-mono text-[9px] leading-none uppercase px-1.5 py-0.5 border border-current opacity-75">
+                          <span className="inline-flex items-center font-mono text-[9px] leading-none uppercase px-1.5 py-0.5 border border-[var(--line-strong)] text-[var(--text-secondary)]">
                             NDA
                           </span>
                         )}
                       </div>
 
-                      <div className="md:col-span-4 font-mono text-[10.5px] uppercase tracking-[0.08em] opacity-80">
+                      <div className="md:col-span-4 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--text-secondary)]">
                         {item.company}
                       </div>
 
-                      <div className="md:col-span-1 text-left md:text-right font-mono text-[10px] text-[#FF9900]">
+                      <div className="hidden md:block md:col-span-1 text-right font-mono text-[10px] font-semibold text-[var(--oracle-ink)]">
                         {isOpen ? '[−]' : '[+]'}
                       </div>
                     </button>
