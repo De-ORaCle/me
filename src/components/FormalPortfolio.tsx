@@ -27,7 +27,7 @@ const SANDBOX_DECK = [
   { id: 'electpoll', code: '01', label: 'ELECTPOLL BALLOT', widget: 'electpoll-ballot' as const },
   { id: 'auraui', code: '02', label: 'AURAUI SPATIAL PAD', widget: 'auraui-gesture' as const },
   { id: 'shreddr', code: '03', label: 'SHREDDR SOLVER', widget: 'shreddr-unshred' as const },
-  { id: 'vestitude', code: '04', label: 'VESTITUDE CTO CRM', widget: 'vestitude-crm' as const },
+  { id: 'vestitude', code: '04', label: 'VESTITUDE CTO IMPACT', widget: 'vestitude-crm' as const },
   { id: 'gestura', code: '05', label: 'GESTURA · DEVISOR', widget: 'gestura-pipeline' as const },
 ];
 
@@ -765,7 +765,7 @@ export const FormalPortfolio: React.FC = () => {
               <div className="px-4 py-2.5 rule-t bg-[var(--bg-page)] font-mono text-[9px] uppercase tracking-[0.13em] text-[var(--text-secondary)] flex items-center justify-between">
                 <span className="flex items-center gap-2">
                   <span className="inline-block w-1.5 h-1.5 bg-[#FF9900]" />
-                  INTERACTIVE DEMO AVAILABLE
+                  INTERACTIVE VIEW AVAILABLE
                 </span>
                 <span>{filteredProjects.length} SYSTEMS</span>
               </div>
@@ -808,7 +808,9 @@ export const FormalPortfolio: React.FC = () => {
                         }`}
                       >
                         <span className="inline-block w-1.5 h-1.5 bg-current" />
-                        LIVE SANDBOX
+                        {selectedProject.interactiveWidget === 'vestitude-crm'
+                          ? 'CTO IMPACT'
+                          : 'LIVE SANDBOX'}
                       </button>
                     </div>
                   )}
@@ -925,7 +927,11 @@ export const FormalPortfolio: React.FC = () => {
                         }
                         className="reticle-btn px-3.5 py-2 bg-[#FF9900] text-[#141413] hover:bg-[var(--bg-inverted)] hover:text-[var(--text-inverted)] font-semibold"
                       >
-                        {dossierView === 'sandbox' ? 'VIEW PLATE' : 'LAUNCH LIVE SANDBOX ●'}
+                        {dossierView === 'sandbox'
+                          ? 'VIEW PLATE'
+                          : selectedProject.interactiveWidget === 'vestitude-crm'
+                          ? 'VIEW CTO ACHIEVEMENTS ●'
+                          : 'LAUNCH LIVE SANDBOX ●'}
                       </button>
                     )}
                     {selectedProject.liveUrl && (

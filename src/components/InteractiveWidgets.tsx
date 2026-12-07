@@ -481,7 +481,7 @@ export const VestitudeCrmWidget: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 rule-b">
         <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--oracle-ink)] flex items-center gap-2">
           <span className="inline-block w-2 h-2 bg-[#FF9900]" />
-          03 · VESTITUDE CTO ACHIEVEMENTS
+          VESTITUDE · CTO ACHIEVEMENTS
         </span>
         <div className="flex flex-wrap font-mono text-[9.5px] uppercase border border-[var(--line-strong)]">
           {VESTITUDE_CTO_PILLARS.map((item) => (
