@@ -233,88 +233,91 @@ export const OrionSkyCanvas: React.FC<OrionSkyCanvasProps> = ({
         ctx.fillStyle = volGrad;
         ctx.fillRect(0, 0, w, h);
 
-        // 4. 3D-Projected Rotating Celestial Astrolabe Sphere (Pure Mathematics / Orion Instrument)
-        const sphereR = Math.min(w, h) * 0.24;
-        const yaw = t * 0.0022 + (mouseRef.current.x - 0.5) * 0.65;
-        const pitch = 0.32 + (mouseRef.current.y - 0.5) * 0.35;
+        // 4. 3D-Projected Rotating Celestial Astrolabe Sphere (Desktop only — covered by Dossier on mobile)
+        const showConstellation = w >= 1024;
+        if (showConstellation) {
+          const sphereR = Math.min(w, h) * 0.24;
+          const yaw = t * 0.0022 + (mouseRef.current.x - 0.5) * 0.65;
+          const pitch = 0.32 + (mouseRef.current.y - 0.5) * 0.35;
 
-        const strokePrimary = isXray
-          ? 'rgba(255, 153, 0, 0.45)'
-          : p < 0.48
-          ? 'rgba(20, 20, 19, 0.14)'
-          : 'rgba(255, 153, 0, 0.22)';
+          const strokePrimary = isXray
+            ? 'rgba(255, 153, 0, 0.45)'
+            : p < 0.48
+            ? 'rgba(20, 20, 19, 0.14)'
+            : 'rgba(255, 153, 0, 0.22)';
 
-        const strokeSecondary = isXray
-          ? 'rgba(255, 153, 0, 0.28)'
-          : p < 0.48
-          ? 'rgba(201, 91, 0, 0.18)'
-          : 'rgba(234, 230, 221, 0.11)';
+          const strokeSecondary = isXray
+            ? 'rgba(255, 153, 0, 0.28)'
+            : p < 0.48
+            ? 'rgba(201, 91, 0, 0.18)'
+            : 'rgba(234, 230, 221, 0.11)';
 
-        ctx.save();
-        // Outer precision graduated dial ring
-        ctx.strokeStyle = strokePrimary;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.arc(cx, cy, sphereR * 1.18, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // 36 degree tick marks around outer astrolabe ring
-        for (let deg = 0; deg < 360; deg += 10) {
-          const rad = (deg * Math.PI) / 180 + yaw * 0.35;
-          const inner = deg % 30 === 0 ? sphereR * 1.13 : sphereR * 1.16;
-          const outer = sphereR * 1.18;
-          ctx.beginPath();
-          ctx.moveTo(cx + Math.cos(rad) * inner, cy + Math.sin(rad) * inner);
-          ctx.lineTo(cx + Math.cos(rad) * outer, cy + Math.sin(rad) * outer);
-          ctx.stroke();
-        }
-
-        // 3D wireframe meridian rings projected to 2D
-        const draw3DRing = (tiltX: number, tiltZ: number, radius: number, color: string) => {
-          ctx.strokeStyle = color;
+          ctx.save();
+          // Outer precision graduated dial ring
+          ctx.strokeStyle = strokePrimary;
           ctx.lineWidth = 1;
           ctx.beginPath();
-          const segs = 64;
-          for (let i = 0; i <= segs; i++) {
-            const a = (i / segs) * Math.PI * 2;
-            let x = Math.cos(a) * radius;
-            let y = Math.sin(a) * radius;
-            let z = 0;
-
-            // Rotate around X
-            const y1 = y * Math.cos(tiltX) - z * Math.sin(tiltX);
-            const z1 = y * Math.sin(tiltX) + z * Math.cos(tiltX);
-            // Rotate around Y (yaw)
-            const x2 = x * Math.cos(yaw + tiltZ) + z1 * Math.sin(yaw + tiltZ);
-            const z2 = -x * Math.sin(yaw + tiltZ) + z1 * Math.cos(yaw + tiltZ);
-            // Rotate around X (pitch)
-            const y3 = y1 * Math.cos(pitch) - z2 * Math.sin(pitch);
-            const z3 = y1 * Math.sin(pitch) + z2 * Math.cos(pitch);
-
-            const perspective = 680 / (680 + z3);
-            const px = cx + x2 * perspective;
-            const py = cy + y3 * perspective;
-            if (i === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
+          ctx.arc(cx, cy, sphereR * 1.18, 0, Math.PI * 2);
           ctx.stroke();
-        };
 
-        draw3DRing(Math.PI / 2.2, 0, sphereR, strokeSecondary);
-        draw3DRing(Math.PI / 3.1, Math.PI / 3, sphereR * 0.92, strokeSecondary);
-        draw3DRing(Math.PI / 1.7, -Math.PI / 4, sphereR * 0.78, strokePrimary);
+          // 36 degree tick marks around outer astrolabe ring
+          for (let deg = 0; deg < 360; deg += 10) {
+            const rad = (deg * Math.PI) / 180 + yaw * 0.35;
+            const inner = deg % 30 === 0 ? sphereR * 1.13 : sphereR * 1.16;
+            const outer = sphereR * 1.18;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(rad) * inner, cy + Math.sin(rad) * inner);
+            ctx.lineTo(cx + Math.cos(rad) * outer, cy + Math.sin(rad) * outer);
+            ctx.stroke();
+          }
 
-        // Celestial axis crosshairs through Orion's center
-        ctx.strokeStyle = strokePrimary;
-        ctx.setLineDash([3, 6]);
-        ctx.beginPath();
-        ctx.moveTo(cx - sphereR * 1.45, cy);
-        ctx.lineTo(cx + sphereR * 1.45, cy);
-        ctx.moveTo(cx, cy - sphereR * 1.35);
-        ctx.lineTo(cx, cy + sphereR * 1.35);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.restore();
+          // 3D wireframe meridian rings projected to 2D
+          const draw3DRing = (tiltX: number, tiltZ: number, radius: number, color: string) => {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            const segs = 64;
+            for (let i = 0; i <= segs; i++) {
+              const a = (i / segs) * Math.PI * 2;
+              let x = Math.cos(a) * radius;
+              let y = Math.sin(a) * radius;
+              let z = 0;
+
+              // Rotate around X
+              const y1 = y * Math.cos(tiltX) - z * Math.sin(tiltX);
+              const z1 = y * Math.sin(tiltX) + z * Math.cos(tiltX);
+              // Rotate around Y (yaw)
+              const x2 = x * Math.cos(yaw + tiltZ) + z1 * Math.sin(yaw + tiltZ);
+              const z2 = -x * Math.sin(yaw + tiltZ) + z1 * Math.cos(yaw + tiltZ);
+              // Rotate around X (pitch)
+              const y3 = y1 * Math.cos(pitch) - z2 * Math.sin(pitch);
+              const z3 = y1 * Math.sin(pitch) + z2 * Math.cos(pitch);
+
+              const perspective = 680 / (680 + z3);
+              const px = cx + x2 * perspective;
+              const py = cy + y3 * perspective;
+              if (i === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+          };
+
+          draw3DRing(Math.PI / 2.2, 0, sphereR, strokeSecondary);
+          draw3DRing(Math.PI / 3.1, Math.PI / 3, sphereR * 0.92, strokeSecondary);
+          draw3DRing(Math.PI / 1.7, -Math.PI / 4, sphereR * 0.78, strokePrimary);
+
+          // Celestial axis crosshairs through Orion's center
+          ctx.strokeStyle = strokePrimary;
+          ctx.setLineDash([3, 6]);
+          ctx.beginPath();
+          ctx.moveTo(cx - sphereR * 1.45, cy);
+          ctx.lineTo(cx + sphereR * 1.45, cy);
+          ctx.moveTo(cx, cy - sphereR * 1.35);
+          ctx.lineTo(cx, cy + sphereR * 1.35);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+        }
 
         // 5. Perspective Starfield (Subtle architectural flecks in daylight, crisp stars at night)
         for (const s of stars) {
@@ -332,34 +335,36 @@ export const OrionSkyCanvas: React.FC<OrionSkyCanvasProps> = ({
           ctx.fillRect(sx, sy, s.r * 1.25, s.r * 1.25);
         }
 
-        // 6. Orion Constellation Vector Lines
-        ctx.strokeStyle =
-          p < 0.48
-            ? 'rgba(201, 91, 0, 0.42)'
-            : 'rgba(255, 153, 0, 0.45)';
-        ctx.lineWidth = 1.2;
-        for (const [a, b] of edges) {
-          const na = orionNodes[a];
-          const nb = orionNodes[b];
-          ctx.beginPath();
-          ctx.moveTo(na.x * w + mx * 0.45, na.y * h + my * 0.45);
-          ctx.lineTo(nb.x * w + mx * 0.45, nb.y * h + my * 0.45);
-          ctx.stroke();
-        }
+        // 6. Orion Constellation Vector Lines & Outer Stars (Desktop only)
+        if (showConstellation) {
+          ctx.strokeStyle =
+            p < 0.48
+              ? 'rgba(201, 91, 0, 0.42)'
+              : 'rgba(255, 153, 0, 0.45)';
+          ctx.lineWidth = 1.2;
+          for (const [a, b] of edges) {
+            const na = orionNodes[a];
+            const nb = orionNodes[b];
+            ctx.beginPath();
+            ctx.moveTo(na.x * w + mx * 0.45, na.y * h + my * 0.45);
+            ctx.lineTo(nb.x * w + mx * 0.45, nb.y * h + my * 0.45);
+            ctx.stroke();
+          }
 
-        // 7. Outer Orion Stars + Astronomical Bayer Designations (α ORI, β ORI, etc.)
-        ctx.font = '10px "Fragment Mono", monospace';
-        for (const node of orionNodes) {
-          if (node.id === 'alnitak' || node.id === 'alnilam' || node.id === 'mintaka') continue;
-          const nx = node.x * w + mx * 0.45;
-          const ny = node.y * h + my * 0.45;
-          ctx.fillStyle = p < 0.48 ? '#141413' : '#EAE6DD';
-          ctx.beginPath();
-          ctx.arc(nx, ny, node.r, 0, Math.PI * 2);
-          ctx.fill();
+          // 7. Outer Orion Stars + Astronomical Bayer Designations (α ORI, β ORI, etc.)
+          ctx.font = '10px "Fragment Mono", monospace';
+          for (const node of orionNodes) {
+            if (node.id === 'alnitak' || node.id === 'alnilam' || node.id === 'mintaka') continue;
+            const nx = node.x * w + mx * 0.45;
+            const ny = node.y * h + my * 0.45;
+            ctx.fillStyle = p < 0.48 ? '#141413' : '#EAE6DD';
+            ctx.beginPath();
+            ctx.arc(nx, ny, node.r, 0, Math.PI * 2);
+            ctx.fill();
 
-          ctx.fillStyle = p < 0.48 ? 'rgba(20, 20, 19, 0.5)' : 'rgba(234, 230, 221, 0.55)';
-          ctx.fillText(node.label, nx + 7, ny + 3);
+            ctx.fillStyle = p < 0.48 ? 'rgba(20, 20, 19, 0.5)' : 'rgba(234, 230, 221, 0.55)';
+            ctx.fillText(node.label, nx + 7, ny + 3);
+          }
         }
       } finally {
         animId = requestAnimationFrame(render);

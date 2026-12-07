@@ -80,7 +80,7 @@ export interface EssayItem {
 export const LENSES: Record<LensId, LensConfig> = {
   all: {
     id: 'all',
-    starName: 'Orion’s Belt · Triad',
+    starName: 'Soldier · Poet · King',
     label: 'All Three Stars',
     shortLabel: 'All',
     archetype: 'Design Engineer · Soldier, Poet, King',

@@ -33,7 +33,7 @@ const SANDBOX_DECK = [
 
 const MODE_LABELS: Record<LensId, { flap: string; displayWord: string; stamp: string }> = {
   all: {
-    flap: 'ORION’S BELT · SOLDIER, POET, KING',
+    flap: 'SOLDIER, POET, KING',
     displayWord: 'BUKOLA OLAPADE',
     stamp: 'DESIGN ENGINEER · IBADAN',
   },
@@ -411,9 +411,9 @@ export const FormalPortfolio: React.FC = () => {
         {/* Lower Stage: Stark Floating Swiss Dossier (Left) + Unboxed Celestial Telemetry (Right) */}
         <div className="relative z-10 pointer-events-none max-w-[1440px] w-full mx-auto px-4 sm:px-8 pb-7 sm:pb-9 pt-8 flex flex-col lg:flex-row items-stretch lg:items-end justify-between gap-6">
           <aside className="pointer-events-auto relative w-full max-w-[520px] bg-[var(--bg-dossier)] text-[var(--text-dossier)] border border-[#141413] p-5 sm:p-6 stamp-shadow-adaptive">
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--line-dossier)] font-mono text-[10px] uppercase tracking-[0.14em]">
-              <span className="font-semibold text-[#C95B00]">{activeLens.starName}</span>
-              <span className="text-[var(--text-dossier-muted)]">IBADAN, NIGERIA</span>
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--line-dossier)] font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.08em] sm:tracking-[0.14em]">
+              <span className="font-semibold text-[#C95B00] whitespace-nowrap">{activeLens.starName}</span>
+              <span className="text-[var(--text-dossier-muted)] whitespace-nowrap">IBADAN, NIGERIA</span>
             </div>
 
             <div className="py-4 space-y-2.5">
@@ -430,9 +430,9 @@ export const FormalPortfolio: React.FC = () => {
             </div>
 
             <div className="pt-3 border-t border-[var(--line-dossier)] space-y-3">
-              <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.15em] text-[var(--text-dossier-muted)]">
-                <span>ARCHETYPE LENS</span>
-                <span>OR CLICK ORION’S BELT ↗</span>
+              <div className="flex items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.12em] sm:tracking-[0.15em] text-[var(--text-dossier-muted)]">
+                <span className="whitespace-nowrap">ARCHETYPE LENS</span>
+                <span className="hidden lg:inline whitespace-nowrap">OR CLICK ORION’S BELT ↗</span>
               </div>
 
               <div className="grid grid-cols-4 border border-[#141413]">
@@ -1471,14 +1471,118 @@ export const FormalPortfolio: React.FC = () => {
             </div>
           </div>
 
-          {/* Band B: Flush 12-Column Peer Endorsements Master-Detail Split (Auto-Advancing + Soft Dissolve) */}
+          {/* Band B: Peer Endorsements — Compact Avatar-Dock Card on Mobile, Flush 12-Col Master-Detail on Desktop */}
           <div
             onMouseEnter={() => setPeerPaused(true)}
             onMouseLeave={() => setPeerPaused(false)}
             onFocusCapture={() => setPeerPaused(true)}
             onBlurCapture={() => setPeerPaused(false)}
-            className="grid lg:grid-cols-12 gap-6 items-stretch"
           >
+            {/* Mobile-First Unified Testimonial Card (< lg): Avatar Dock + Instant In-Place Quote */}
+            <div className="lg:hidden border border-[var(--line-strong)] bg-[var(--bg-panel)]">
+              {/* Top Header + Thumb Stepper */}
+              <div className="px-4 py-2.5 rule-b bg-[var(--bg-page)] flex items-center justify-between gap-3 font-mono text-[9.5px] uppercase tracking-[0.14em]">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-[var(--text-secondary)]">PEER ENDORSEMENTS</span>
+                  <span className="text-[var(--oracle-ink)] font-semibold tabular-nums">
+                    0{testimonialIdx + 1} / 0{TESTIMONIALS.length}
+                  </span>
+                </div>
+                <div className="flex border border-[var(--line-strong)] shrink-0">
+                  <button
+                    type="button"
+                    aria-label="Previous testimonial"
+                    onClick={() =>
+                      setTestimonialIdx(
+                        (i) => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
+                      )
+                    }
+                    className="px-2.5 py-0.5 border-r border-[var(--line-strong)] hover:bg-[var(--bg-inverted)] hover:text-[var(--text-inverted)] transition-colors"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next testimonial"
+                    onClick={() =>
+                      setTestimonialIdx((i) => (i + 1) % TESTIMONIALS.length)
+                    }
+                    className="px-2.5 py-0.5 hover:bg-[var(--bg-inverted)] hover:text-[var(--text-inverted)] transition-colors"
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+
+              {/* 5-Avatar Compact Dock Strip (All 5 Peers Tap-Selectable Without Scrolling!) */}
+              <div className="grid grid-cols-5 divide-x divide-[var(--line)] rule-b bg-[var(--bg-page)]/50">
+                {TESTIMONIALS.map((t, i) => {
+                  const active = testimonialIdx === i;
+                  return (
+                    <button
+                      key={t.name}
+                      type="button"
+                      onClick={() => setTestimonialIdx(i)}
+                      aria-label={`Read endorsement from ${t.name}`}
+                      className={`relative py-2.5 flex flex-col items-center justify-center gap-1 transition-colors ${
+                        active ? 'bg-[#FF9900]/[0.12]' : 'hover:bg-[var(--bg-subtle)]'
+                      }`}
+                    >
+                      <img
+                        src={t.avatar}
+                        alt={t.name}
+                        className={`w-9 h-9 object-cover border transition-all duration-300 ${
+                          active
+                            ? 'border-[#FF9900] grayscale-0 scale-105'
+                            : 'border-[var(--line-strong)] grayscale opacity-60'
+                        }`}
+                      />
+                      <span
+                        className={`font-mono text-[8px] uppercase tracking-[0.06em] max-w-full px-1 truncate ${
+                          active
+                            ? 'text-[var(--oracle-ink)] font-semibold'
+                            : 'text-[var(--text-secondary)]'
+                        }`}
+                      >
+                        {t.name.split(' ')[0]}
+                      </span>
+                      {active && (
+                        <span
+                          key={`mobile-progress-${testimonialIdx}`}
+                          aria-hidden="true"
+                          style={{ animationPlayState: peerPaused ? 'paused' : 'running' }}
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#FF9900] peer-progress-bar"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Active Quote & Colleague Attribution (Always Directly Below Dock) */}
+              <div key={`m-${testimonialIdx}`} className="peer-enter p-5 space-y-5">
+                <blockquote className="font-sans text-base sm:text-lg font-medium leading-[1.55] tracking-[-0.01em] text-[var(--text-main)]">
+                  “{activeTestimonial.quote}”
+                </blockquote>
+
+                <div className="pt-3.5 rule-t flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="font-sans text-sm font-bold text-[var(--text-main)] truncate">
+                      {activeTestimonial.name}
+                    </div>
+                    <div className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-[var(--oracle-ink)] truncate">
+                      {activeTestimonial.role}
+                    </div>
+                  </div>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--text-secondary)] shrink-0">
+                    VERIFIED
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Desktop Flush 12-Column Master-Detail Split (lg+) */}
+            <div className="hidden lg:grid lg:grid-cols-12 gap-6 items-stretch">
             {/* Left 5 Cols: All 5 Colleagues Visible at Once */}
             <div className="lg:col-span-5 border border-[var(--line-strong)] bg-[var(--bg-panel)] flex flex-col">
               <div className="px-4 py-2.5 rule-b bg-[var(--bg-page)] font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--text-secondary)] flex items-center justify-between">
@@ -1614,6 +1718,7 @@ export const FormalPortfolio: React.FC = () => {
                 </div>
               </div>
             </aside>
+            </div>
           </div>
         </div>
       </section>
