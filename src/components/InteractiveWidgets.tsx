@@ -397,7 +397,7 @@ const VESTITUDE_CTO_PILLARS: VestitudePillar[] = [
   {
     id: 'crm',
     tabLabel: '01 INTERNAL OS & CRM',
-    eyebrow: 'INTERNAL.VESTITUDEPARTNERSLTD.COM · CORE PLATFORM',
+    eyebrow: 'HOSPITAL OUTREACH CRM · OPERATIONS OS · CORE PLATFORM',
     headline: 'Replaced scattered spreadsheets & legacy Zoho workflows with a custom full-stack Hospital Outreach CRM & Operations OS.',
     metrics: [
       { value: '6-STAGE', label: 'Hospital Deal Pipeline' },

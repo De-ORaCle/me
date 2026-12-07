@@ -80,7 +80,7 @@ Verify `git status` and staged files before committing:
 - **Strict NDA & privacy boundaries:**
   - **No phone number** published anywhere on the site.
   - **Infogate Digital Systems:** Text mention only — zero screenshots or visual artifacts.
-  - **Vestitude Partners / Project HOPE:** Only cleared public portal views & verified high-level CTO achievements — zero unannounced partner bank names, private client data, or confidential underwriting terms.
+  - **Vestitude Partners / Project HOPE:** Only cleared public portal views & verified high-level CTO achievements — zero internal subdomains (e.g., `internal.vestitudepartnersltd.com`), zero unannounced partner bank names, private client data, or confidential underwriting terms.
   - **Social separation:** `@themalebukola` (X) stays strictly on After Hours (`/realms`), never on the formal homepage (`/`).
 
 ### Gate 4 — Responsive Multi-Viewport QA (Zero Bugs, Zero Overflow)
