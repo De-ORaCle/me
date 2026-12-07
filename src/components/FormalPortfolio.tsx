@@ -1559,25 +1559,40 @@ export const FormalPortfolio: React.FC = () => {
                 })}
               </div>
 
-              {/* Active Quote & Colleague Attribution (Always Directly Below Dock) */}
-              <div key={`m-${testimonialIdx}`} className="peer-enter p-5 space-y-5">
-                <blockquote className="font-sans text-base sm:text-lg font-medium leading-[1.55] tracking-[-0.01em] text-[var(--text-main)]">
-                  “{activeTestimonial.quote}”
-                </blockquote>
+              {/* Stacked-Cell Height-Locked Quote Stage (Zero Layout Shift Across Any Screen Width) */}
+              <div className="grid">
+                {TESTIMONIALS.map((t, i) => {
+                  const active = testimonialIdx === i;
+                  return (
+                    <div
+                      key={t.name}
+                      aria-hidden={!active}
+                      className={`col-start-1 row-start-1 p-5 flex flex-col justify-between gap-5 transition-all duration-500 ease-out ${
+                        active
+                          ? 'opacity-100 translate-y-0 z-10'
+                          : 'opacity-0 translate-y-1.5 pointer-events-none select-none z-0'
+                      }`}
+                    >
+                      <blockquote className="font-sans text-base sm:text-lg font-medium leading-[1.55] tracking-[-0.01em] text-[var(--text-main)]">
+                        “{t.quote}”
+                      </blockquote>
 
-                <div className="pt-3.5 rule-t flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="font-sans text-sm font-bold text-[var(--text-main)] truncate">
-                      {activeTestimonial.name}
+                      <div className="pt-3.5 rule-t flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="font-sans text-sm font-bold text-[var(--text-main)] truncate">
+                            {t.name}
+                          </div>
+                          <div className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-[var(--oracle-ink)] truncate">
+                            {t.role}
+                          </div>
+                        </div>
+                        <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--text-secondary)] shrink-0">
+                          VERIFIED
+                        </span>
+                      </div>
                     </div>
-                    <div className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-[var(--oracle-ink)] truncate">
-                      {activeTestimonial.role}
-                    </div>
-                  </div>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--text-secondary)] shrink-0">
-                    VERIFIED
-                  </span>
-                </div>
+                  );
+                })}
               </div>
             </div>
 
