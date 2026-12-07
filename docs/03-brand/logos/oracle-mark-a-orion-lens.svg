@@ -1,0 +1,8 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="46" stroke="#F5F2EB" stroke-width="5" stroke-opacity="0.9"/>
+  <path d="M18 60C30 34 90 34 102 60C90 86 30 86 18 60Z" stroke="#FF9900" stroke-width="3.5" fill="rgba(255,153,0,0.06)"/>
+  <line x1="34" y1="86" x2="86" y2="34" stroke="#FF9900" stroke-width="1.5" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+  <path id="star-soldier" d="M42 68 L44.5 75.5 L52 78 L44.5 80.5 L42 88 L39.5 80.5 L32 78 L39.5 75.5 Z" fill="#FF9900"/>
+  <path id="star-poet" d="M60 46 L63.5 56.5 L74 60 L63.5 63.5 L60 74 L56.5 63.5 L46 60 L56.5 56.5 Z" fill="#FF9900"/>
+  <path id="star-king" d="M78 32 L80.5 39.5 L88 42 L80.5 44.5 L78 52 L75.5 44.5 L68 42 L75.5 39.5 Z" fill="#FF9900"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="64" r="38" stroke="#F5F2EB" stroke-width="5" stroke-opacity="0.85"/>
+  <path id="seg-soldier" d="M28 66 L34 30 L50 52 Z" fill="#FF9900" stroke="#0B0B0E" stroke-width="2"/>
+  <path id="seg-king" d="M46 54 L60 18 L74 54 L60 66 Z" fill="#FF9900" stroke="#0B0B0E" stroke-width="2"/>
+  <path id="seg-poet" d="M70 52 L86 30 L92 66 Z" fill="#FF9900" stroke="#0B0B0E" stroke-width="2"/>
+  <circle cx="60" cy="68" r="14" stroke="#FF9900" stroke-width="4" fill="#0B0B0E"/>
+  <circle cx="60" cy="68" r="5" fill="#FF9900"/>
+</svg>

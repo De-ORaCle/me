@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .font-display {
+    font-family: 'Big Shoulders Display', Impact, sans-serif;
+  }
+  .font-sans {
+    font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  }
+  .font-mono {
+    font-family: 'Fragment Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+  .font-literary {
+    font-family: 'Newsreader', Georgia, serif;
+  }
+}
+
+:root,
+[data-theme='light'] {
+  --bg-page: #EAE6DD;
+  --bg-panel: #F4F1EA;
+  --bg-letter-hover: #F8F4EC;
+  --bg-card: #E2DDD2;
+  --bg-subtle: rgba(20, 20, 19, 0.045);
+  --bg-rail: rgba(234, 230, 221, 0.92);
+  --bg-inverted: #141413;
+  --bg-dossier: #F4F1EA;
+  --text-dossier: #141413;
+  --text-dossier-muted: #5A564D;
+  --line-dossier: rgba(20, 20, 19, 0.16);
+  --text-main: #141413;
+  --text-secondary: #5A564D;
+  --text-soft: rgba(20, 20, 19, 0.84);
+  --text-inverted: #F4F1EA;
+  --line: rgba(20, 20, 19, 0.14);
+  --line-strong: rgba(20, 20, 19, 0.34);
+  --grid-line: rgba(20, 20, 19, 0.055);
+  --oracle: #FF9900;
+  --oracle-ink: #C95B00;
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme='dark'] {
+  --bg-page: #161614;
+  --bg-panel: #1F1E1B;
+  --bg-letter-hover: #22201C;
+  --bg-card: #242320;
+  --bg-subtle: rgba(234, 230, 221, 0.045);
+  --bg-rail: rgba(22, 22, 20, 0.92);
+  --bg-inverted: #EAE6DD;
+  /* Artemii Lebedev signature stark paper dossier floating over dark chiaroscuro */
+  --bg-dossier: #EAE6DD;
+  --text-dossier: #141413;
+  --text-dossier-muted: #524E46;
+  --line-dossier: rgba(20, 20, 19, 0.18);
+  --text-main: #EAE6DD;
+  --text-secondary: #989387;
+  --text-soft: rgba(234, 230, 221, 0.86);
+  --text-inverted: #141413;
+  --line: rgba(234, 230, 221, 0.14);
+  --line-strong: rgba(234, 230, 221, 0.34);
+  --grid-line: rgba(234, 230, 221, 0.045);
+  --oracle: #FF9900;
+  --oracle-ink: #FF9900;
+}
+
+html {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Matte architectural drafting grid (Carter Ogunsola print-shop surface) */
+.drafting-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Smooth physical surface flip transition */
+.instrument-transition,
+.instrument-transition header,
+.instrument-transition section,
+.instrument-transition footer,
+.instrument-transition article,
+.instrument-transition aside {
+  transition:
+    background-color 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Crisp structural rules */
+.rule-t {
+  border-top: 1px solid var(--line);
+}
+.rule-b {
+  border-bottom: 1px solid var(--line);
+}
+.rule-l {
+  border-left: 1px solid var(--line);
+}
+.rule-r {
+  border-right: 1px solid var(--line);
+}
+.rule-all {
+  border: 1px solid var(--line);
+}
+
+/* Corner-bracket reticle button (Elliott Mangham + Swiss hardware) */
+.reticle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'Fragment Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-snappy);
+}
+
+.reticle-btn::before,
+.reticle-btn::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: currentColor;
+  opacity: 0.6;
+  transition: transform 180ms var(--ease-snappy), opacity 180ms ease;
+  pointer-events: none;
+}
+
+.reticle-btn::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.reticle-btn::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+.reticle-btn:hover::before {
+  transform: translate(-2px, -2px);
+  opacity: 1;
+}
+
+.reticle-btn:hover::after {
+  transform: translate(2px, 2px);
+  opacity: 1;
+}
+
+/* Physical offset stamp shadow (Two26 Studio human sticker) */
+.stamp-shadow {
+  box-shadow: 3px 3px 0px #141413;
+}
+
+[data-theme='dark'] .stamp-shadow-adaptive {
+  box-shadow: 3px 3px 0px #FF9900;
+}
+
+[data-theme='light'] .stamp-shadow-adaptive {
+  box-shadow: 3px 3px 0px #141413;
+}
+
+/* X-Ray / Mathematical Blueprint Mode (triggered via ESC) */
+[data-xray='true'] section,
+[data-xray='true'] article,
+[data-xray='true'] header,
+[data-xray='true'] footer {
+  outline: 1px dashed rgba(255, 153, 0, 0.42);
+  outline-offset: -1px;
+}
+
+[data-xray='true'] .xray-measure {
+  outline: 1px solid rgba(255, 153, 0, 0.55);
+}
+
+/* Equalizer bar animation for Spotify rotation */
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  animation: eq-bar 0.85s ease-in-out infinite;
+}
+.eq-bar-2 {
+  animation: eq-bar 0.65s ease-in-out 0.15s infinite;
+}
+.eq-bar-3 {
+  animation: eq-bar 1.05s ease-in-out 0.3s infinite;
+}
+.eq-bar-4 {
+  animation: eq-bar 0.75s ease-in-out 0.45s infinite;
+}
+
+/* Soft editorial crossfade & progress thread for Peer Endorsements */
+@keyframes peer-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.peer-enter {
+  animation: peer-fade-in 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes peer-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.peer-progress-bar {
+  transform-origin: left;
+  animation: peer-progress 6500ms linear forwards;
+}
+
+/* Radial world portal iris bloom triggered when Hop lands on a world pedestal */
+@keyframes world-iris-bloom {
+  0% {
+    clip-path: circle(0% at var(--iris-x, 50%) 76%);
+    filter: brightness(1.25);
+  }
+  100% {
+    clip-path: circle(150% at var(--iris-x, 50%) 76%);
+    filter: brightness(1);
+  }
+}
+
+.world-iris-reveal {
+  animation: world-iris-bloom 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: clip-path;
+}
+
+/* Subtle CRT scanlines for Diegetic Console (/realms) */
+.console-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Custom hairline scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF9900;
+}
