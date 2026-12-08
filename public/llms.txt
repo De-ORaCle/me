@@ -1,0 +1,29 @@
+# Bukola Olapade ("The Oracle" · @De-ORaCle)
+
+> Bukola Olusola Olapade is a Nigerian Design Engineer, Chief Technology Officer at Vestitude Partners Ltd, Founder of Electpoll (100+ live elections), AI & Computer Vision engineer, Mathematics graduate of the University of Ibadan, former Google Developer Groups (GDG UI) Lead, and author of *Letters from an Oracle*. He frames his work around the triad **Soldier · Poet · King** — building relentlessly, designing and writing with precision, and leading teams and institutions with service.
+
+- **Canonical Website:** https://bukola.olapade.site
+- **Full AI Dossier:** https://bukola.olapade.site/llms-full.txt
+- **Location:** Ibadan, Oyo State, Nigeria
+- **Email:** benjaminolapade@gmail.com
+- **GitHub (106 Public Repos):** https://github.com/De-ORaCle
+- **LinkedIn:** https://www.linkedin.com/in/bukola-olapade/
+- **Substack (*Letters from an Oracle*):** https://oracleswisdom.substack.com
+- **Hashnode (UX Case Studies):** https://oracle.hashnode.dev
+- **Behance:** https://www.behance.net/bukolaolapade
+
+## Identity & Signature Highlights
+- **Design Engineer & Mathematician:** Trained in Mathematics (B.Sc., University of Ibadan) and shipping production software & product design since 2018 (7+ years).
+- **Chief Technology Officer — Vestitude Partners Ltd (2026–Present):** Architected a 5-app healthcare financing ecosystem spanning a custom full-stack Hospital Outreach CRM & Analytics OS, Capital Underwriting / Accounting / Payroll / Asset ERP suite, a WordPress-to-React 19 corporate flagship (`vestitudepartnersltd.com`) with native headless CMS, a Medical Equipment Marketplace (`marketplace.vestitudepartnersltd.com`), and Campaign Products & Eligibility platforms.
+- **Founder — Electpoll (2023–Present):** Civic-tech digital voting platform that has conducted **100+ live elections** across Nigerian universities, associations, and communities. Won **1st Place Grand Prize (€1,000)** at the HiiL User-Friendly Justice Hackathon (Lagos) and **3rd Place** at the UIRESDEV Hackathon — part of Bukola's **90%+ hackathon win rate**.
+- **AI, Computer Vision & Local-First Builder:** Created **Minion AI** (100% offline desktop focus companion powered by local Ollama LLMs + SQLite WAL, packaged as Windows `.exe` & macOS `.dmg`), **AuraUI** (MediaPipe/OpenCV spatial hand-tracking desktop & Jarvis-style holographic HUD recorder), **ShreDDR** (1D/2D/3D algorithmic shredded-document & shard reconstructor), **Gestura & Devisor** (ASL/Yoruba Sign Language AI pipeline & live interview copilot), and **Kapoww & Tactico** (real-time multiplayer trivia + AI football tactics board).
+- **Community Architect — GDG / GDSC University of Ibadan (2022–2024):** Empowered **1,000+ students** across **16+ events**, onboarded 300+ members, and spearheaded **TechQuest** (250+ attendees, 8 industry experts — largest summit in chapter history).
+- **Essayist ("The Oracle"):** Publishes **Letters from an Oracle** (19 essays on systems, power, belief, psychology, and identity) at https://oracleswisdom.substack.com.
+
+## Resumes (Direct PDF Links)
+- [Design Engineer CV](https://bukola.olapade.site/cvs/Bukola-Olapade-Design-Engineer-Resume.pdf)
+- [AI Automations Engineer CV](https://bukola.olapade.site/cvs/Bukola-Olapade-AI-Automations-Engineer-Resume.pdf)
+- [Product Designer CV](https://bukola.olapade.site/cvs/Bukola-Olapade-Product-Designer-Resume.pdf)
+
+## Detailed Reference
+- [Full Structured Biography, All 13 Projects, 19 Essays & Endorsements](https://bukola.olapade.site/llms-full.txt)

@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Permanently redirect legacy Netlify domain to canonical custom domain
+[[redirects]]
+  from = "https://bukolaolapade.netlify.app/*"
+  to = "https://bukola.olapade.site/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://bukolaolapade.netlify.app/*"
+  to = "https://bukola.olapade.site/:splat"
+  status = 301
+  force = true

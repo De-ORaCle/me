@@ -1479,7 +1479,7 @@ export const FormalPortfolio: React.FC = () => {
             onBlurCapture={() => setPeerPaused(false)}
           >
             {/* Mobile-First Unified Testimonial Card (< lg): Avatar Dock + Instant In-Place Quote */}
-            <div className="lg:hidden border border-[var(--line-strong)] bg-[var(--bg-panel)]">
+            <div className="lg:hidden border border-[var(--line-strong)] bg-[var(--bg-panel)] overflow-hidden">
               {/* Top Header + Thumb Stepper */}
               <div className="px-4 py-2.5 rule-b bg-[var(--bg-page)] flex items-center justify-between gap-3 font-mono text-[9.5px] uppercase tracking-[0.14em]">
                 <div className="flex items-center gap-2 min-w-0">
@@ -1560,20 +1560,20 @@ export const FormalPortfolio: React.FC = () => {
               </div>
 
               {/* Stacked-Cell Height-Locked Quote Stage (Zero Layout Shift Across Any Screen Width) */}
-              <div className="grid">
+              <div className="grid grid-cols-1 min-w-0">
                 {TESTIMONIALS.map((t, i) => {
                   const active = testimonialIdx === i;
                   return (
                     <div
                       key={t.name}
                       aria-hidden={!active}
-                      className={`col-start-1 row-start-1 p-5 flex flex-col justify-between gap-5 transition-all duration-500 ease-out ${
+                      className={`col-start-1 row-start-1 min-w-0 w-full p-5 flex flex-col justify-between gap-5 transition-all duration-500 ease-out ${
                         active
                           ? 'opacity-100 translate-y-0 z-10'
                           : 'opacity-0 translate-y-1.5 pointer-events-none select-none z-0'
                       }`}
                     >
-                      <blockquote className="font-sans text-base sm:text-lg font-medium leading-[1.55] tracking-[-0.01em] text-[var(--text-main)]">
+                      <blockquote className="font-sans text-base sm:text-lg font-medium leading-[1.55] tracking-[-0.01em] text-[var(--text-main)] break-words">
                         “{t.quote}”
                       </blockquote>
 

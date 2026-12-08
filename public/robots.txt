@@ -1,0 +1,33 @@
+# Welcome search engines and AI answer engines to index Bukola Olapade's canonical portfolio
+User-agent: *
+Allow: /
+Disallow: /redesign
+
+# Explicitly welcome AI search & research crawlers (GEO / AI SEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://bukola.olapade.site/sitemap.xml
+# AI Context Dossier: https://bukola.olapade.site/llms.txt
+# Full AI Reference: https://bukola.olapade.site/llms-full.txt

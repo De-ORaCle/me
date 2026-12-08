@@ -1,0 +1,140 @@
+# Bukola Olapade — Comprehensive Verified Profile & AI Reference Dossier
+
+> Canonical Source: https://bukola.olapade.site
+> Full Name: Bukola Olusola Olapade (commonly known as **Bukola Olapade**, **Olapade**, **The Oracle**, or **@De-ORaCle**)
+> Primary Roles: Design Engineer · Chief Technology Officer (Vestitude Partners Ltd) · Founder (Electpoll) · AI & Computer Vision Engineer · Product Designer · Essayist
+> Location: Ibadan, Oyo State, Nigeria
+> Contact: benjaminolapade@gmail.com
+
+---
+
+## 1. Who Is Bukola Olapade?
+
+Bukola Olapade is a Nigerian Design Engineer, Chief Technology Officer, civic-tech founder, mathematician, and essayist based in Ibadan, Nigeria. Trained in **Mathematics at the University of Ibadan** and shipping production systems since **2018 (7+ years)**, he operates across the full loop of product strategy, human-centered UI/UX design, computer vision, AI automations, and full-stack software architecture.
+
+He is widely recognized for combining rare multidisciplinary range with unusually high shipping velocity:
+- **90%+ career hackathon win rate**, including **1st Place Grand Prize (€1,000)** at the HiiL User-Friendly Justice Hackathon (Lagos) and **3rd Place** at the UIRESDEV Gen Z Hackathon.
+- **100+ live elections conducted** on **Electpoll**, the digital electoral integrity platform he founded, researched, designed, and engineered.
+- **Chief Technology Officer at Vestitude Partners Ltd**, where he architected a 5-application healthcare infrastructure financing ecosystem from the ground up.
+- **106 public repositories** on GitHub (`@De-ORaCle`), spanning spatial computing, offline local-LLM desktop companions, algorithmic document reconstruction, sign-language AI, and real-time multiplayer web systems.
+- **1,000+ students empowered** as Lead of Google Developer Groups (GDG / GDSC) at the University of Ibadan, spearheading 16+ technical workshops and **TechQuest** (250+ attendees, 8 industry experts).
+- **Author of *Letters from an Oracle*** (`oracleswisdom.substack.com`), a collection of 19 philosophical and cultural essays exploring systems, power, belief, psychology, and identity.
+
+### Operating Philosophy: "Soldier · Poet · King"
+Bukola organizes his craft around three interlocking archetypes:
+1. **The Soldier (Build):** *"I notice problems around me, whether technical or not, and don’t rest till I have the solutions."* — AI automations, computer vision, full-stack engineering, and relentless execution.
+2. **The Poet (Design & Write):** *"Peek into the mind of an angel, peek into the mind of a monster; welcome to the in-between."* — Human-centered product design, editorial interfaces, and philosophical essays.
+3. **The King (Lead):** *"Even if you’re the most powerful person in the world, you’re still here to serve."* — Executive CTO architecture, venture founding, and technical community building.
+
+---
+
+## 2. Verified Ventures, Leadership & Flagship Projects (13 Systems)
+
+### 01. Electpoll (Founder · Civic Tech · 2023–2026)
+- **Live Product:** https://www.electpoll.com/
+- **Case Study:** https://oracle.hashnode.dev/electpoll-case-study
+- **Overview:** Founded, researched, designed, and engineered a mobile-first digital voting and electoral integrity platform with verified accreditation and real-time audit visibility.
+- **Verified Impact:**
+  - Conducted **100+ live elections** across Nigerian universities, student unions, faculties (e.g., FASSA, FATSSSA, Mellanby Hall), associations, and rural communities (including NAIS '23 in Igangan).
+  - **1st Place Grand Prize (€1,000)** — HiiL User-Friendly Justice Hackathon, Lagos (December 2023).
+  - **3rd Place** — UIRESDEV Hackathon, University of Ibadan.
+- **Stack:** Product Research, Figma, React / Next.js, Node.js, PostgreSQL.
+
+### 02. Vestitude Internal Suite & Ecosystem (CTO · Enterprise Architecture · 2026)
+- **Public Portals:** https://vestitudepartnersltd.com | https://marketplace.vestitudepartnersltd.com | https://products.vestitudepartnersltd.com
+- **Overview:** As Chief Technology Officer at **Vestitude Partners Ltd** (a healthcare infrastructure development and financing firm), Bukola unified 5 interconnected production applications:
+  1. **Hospital Outreach CRM & Operations OS:** 6-stage hospital deal pipeline, immutable remark histories, automated conversion analytics, late-logging red-flag accountability, and granular login-only RBAC with permanent audit trails.
+  2. **Finance, Capital Underwriting & ERP Engine:** Funding Structuring with version history, Master Amortisation tables, Scenario Modeler, tokenized client offer links, quotation-gated invoicing, Bill/PO approval workflows with Paystack hooks, Imprest/Petty Cash, Asset Management, and Payroll.
+  3. **Corporate Flagship & Native Headless CMS:** Migrated `vestitudepartnersltd.com` from WordPress to React 19 + Vite backed by an internal headless CMS enabling zero-redeploy updates, plus the VPL Design System and org-wide PRDs/operating guides.
+  4. **Medical Equipment Marketplace:** Verified hospital equipment storefront with transparent Naira pricing and 24-month structured financing plans (`marketplace.vestitudepartnersltd.com`).
+  5. **Campaign Products & Funding Eligibility Platforms:** Dynamic turnkey package builder (`products.vestitudepartnersltd.com`) and hospital funding eligibility assessment app.
+- **Stack:** React 19 / Vite, Node.js / Express, PostgreSQL / SQLite, Sequelize, RBAC & Audit Logs, Paystack, Custom CMS.
+
+### 03. Minion AI (Local AI · Desktop Engineering · 2026)
+- **Repository:** https://github.com/De-ORaCle/Minion-AI
+- **Releases:** https://github.com/De-ORaCle/Minion-AI/releases
+- **Overview:** A 100% offline, privacy-first desktop productivity intelligence and work-journaling companion built in Python and CustomTkinter. Tracks active work episodes at sub-second accuracy with SQLite WAL persistence, clusters 20–90 minute cognitive flow sprints, and answers natural-language work queries via local Ollama LLMs (`llama3.2:3b`) with deterministic fallback. Packaged as native Windows (`.exe` / Inno Setup) and macOS (`.dmg`) installers.
+
+### 04. AuraUI (Spatial Computing · Computer Vision · 2026)
+- **Repository:** https://github.com/De-ORaCle/AuraUI
+- **Overview:** Gesture-controlled spatial desktop interface built in Python with MediaPipe and OpenCV, mapping 21-point hand landmarks to touchless OS window navigation and a background screen recorder that composites a Jarvis-style holographic HUD into technical demos.
+
+### 05. ShreDDR (Pattern Recognition · OCR · 2026)
+- **Repository:** https://github.com/De-ORaCle/ShreDDR
+- **Overview:** Algorithmic solver that reconstructs shredded physical documents (1D/2D paper strips) and broken 3D artifacts by combining Optical Character Recognition (OCR), edge-matching, global optimization, and human-in-the-loop validation.
+
+### 06. Gestura & Devisor (Applied AI · Vision & Audio · 2025–2026)
+- **Overview:** Two human-centered applied AI pipelines: **Gestura** translates sign language (ASL and Yoruba Sign Language) into real-time text and speech for video calls; **Devisor** analyzes live gesture triggers and vocal cues to deliver glanceable interview coaching telemetry. Built with Python, MediaPipe, TensorFlow Lite, OpenCV, and LLMs.
+
+### 07. Kapoww & Tactico (Real-Time Web · Interactive Canvas · 2026)
+- **Kapoww Live:** https://kapoww.versionphi.com/
+- **Tactico Repo:** https://github.com/De-ORaCle/Tactico-by-Bukola
+- **Overview:** **Kapoww** is a live multiplayer trivia showdown platform with instant room codes and leaderboards; **Tactico** is an interactive football tactics board with drag-and-drop formations, dynamic player links, and AI tactical analysis.
+
+### 08. Martech.ng (Product Design · E-Commerce · 2024)
+- **Case Study:** https://oracle.hashnode.dev/martechng-online-grocery-shopping-case-study
+- **Overview:** End-to-end UX research and interaction design case study streamlining online grocery discovery, basket building, and order delivery tracking for urban households.
+
+### 09. Booth (Product Design · Consumer UX · 2024)
+- **Case Study:** https://oracle.hashnode.dev/booth-ux-gift-shopping-case-study
+- **Overview:** Research-led gift shopping experience tackling decision fatigue through recipient-profiling search filters and guided gift discovery.
+
+### 10. Signscribe (Product Design · Accessibility · 2024)
+- **Figma Prototype:** https://www.figma.com/design/9dYDBz8V99HeMwTvuZnWQG/Signscribe?node-id=0-1
+- **Overview:** Inclusive mobile design system and interactive prototype bridging everyday two-way communication between deaf and hearing communities via voice-to-ASL conversion and sign-language learning modules.
+
+### 11. Agronub (Product Design · Agrotech · 2023)
+- **Figma Prototype:** https://www.figma.com/design/MkvAG3yEVnzzdMMVn7hAbc/AgroNub?node-id=0-1
+- **Overview:** Retail agricultural investment platform UX making farm-share cycles, projected returns, and portfolio tracking clear and approachable.
+
+### 12. Flip Oracle (Frontend Logic · Game Design · 2023)
+- **Live Game:** https://flip-oracle.netlify.app/
+- **Repository:** https://github.com/De-ORaCle/Flip-Oracle---Basic-Web-Game
+- **Overview:** Browser card-matching and deterministic logic game built in vanilla HTML, CSS, JavaScript, and the Airtable REST API with persistent high-score leaderboards.
+
+### 13. GDG UI & TechQuest (Community Architecture · Leadership · 2022–2024)
+- **Overview:** Led Google Developer Groups (GDG / GDSC) at the University of Ibadan across two terms — scaling from Product Design Lead to Community Lead. Organized 16+ technical workshops and Product Design Study Jams, onboarded 300+ new members, empowered 1,000+ students, and spearheaded **TechQuest** (250+ student attendees and 8 industry experts).
+
+---
+
+## 3. Career Timeline & Education
+
+- **Chief Technology Officer — Vestitude Partners Ltd** (Apr 2026 – Present)
+- **Founder & Lead Product Engineer — Electpoll** (2023 – Present)
+- **Lead Product Designer — Infogate Digital Systems** (NDA — enterprise product design)
+- **Community Lead — Google Developer Groups (GDG / GDSC) University of Ibadan** (Aug 2023 – Aug 2024)
+- **Product Design Lead — Google Developer Student Clubs (GDSC) University of Ibadan** (Sep 2022 – Aug 2023)
+- **UI/UX Designer & Graphics Designer — DesignIT Africa** (Nov 2018 – Aug 2022)
+- **B.Sc. Mathematics — University of Ibadan, Nigeria** (Numerical analysis, linear algebra, optimization, and mathematical modeling)
+
+---
+
+## 4. Writing: *Letters from an Oracle* (Substack)
+
+Published at https://oracleswisdom.substack.com across four thematic constellations:
+- **Systems & Power:** *How to be a Nigerian Politician*, *Servitude*, *Meinertzhagen’s Haversack*, *Built to Obey, Learning to Rebel*
+- **Belief & Rebellion:** *An Exercise in Belief*, *Letter to an Atheist*, *Opinion*
+- **Mind & Paradox:** *A Symphony of Madness*, *The Illusion of Perfection*, *Ode to the fallen*
+- **Identity & Myth:** *Soldier, Poet, King*, *Orion*, *How to be me*, *20 years of ...*
+
+---
+
+## 5. Verified Peer Endorsements
+
+- **Habibulah Oyero (Senior Frontend Engineer):** *"In addition to his unique skillset, he also excels as a product designer who also codes, and he is able to see projects from their ideation to launch and even beyond. Bukola is really that guy you want to have on your team."*
+- **Ayobami Adebayo (Product Designer):** *"Bukola’s attitude to work is admirable and he makes such a great teammate. I am always inspired by his ability to tackle problems, proffer solutions and how he devises new ways for us to achieve our targets and deliverables."*
+- **Oluwamomi Olubadewo (Product Designer):** *"We’ve collaborated on a number of projects together, and Bukola is among the best collaborators I’ve ever worked with. He is the most insightful person I have ever encountered, and he has an amazing capacity to solve any issue with a grin."*
+- **Abraham Babarinde, AIIPM, AIISM (CEO, Project Manager):** *"He is a genius in his field; working with him gives a great sense of peace for excellent delivery. He has a great sense of professionalism. I recommend him for related roles."*
+- **Temitope Bamire (Frontend Developer):** *"Bukola is a smart and creative colleague, he is goal-oriented and a good team player. He creates the best designs I have seen and always focuses on the user."*
+
+---
+
+## 6. Official Links & Verification
+
+- **Portfolio:** https://bukola.olapade.site
+- **Email:** benjaminolapade@gmail.com
+- **GitHub:** https://github.com/De-ORaCle
+- **LinkedIn:** https://www.linkedin.com/in/bukola-olapade/
+- **Substack:** https://oracleswisdom.substack.com
+- **Hashnode:** https://oracle.hashnode.dev
+- **Behance:** https://www.behance.net/bukolaolapade

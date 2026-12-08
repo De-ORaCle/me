@@ -4,12 +4,257 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  canonicalUrl?: string;
+  noindex?: boolean;
+  includeStructuredData?: boolean;
 }
+
+const SITE_URL = 'https://bukola.olapade.site';
+const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
 
 const {
   title,
-  description = 'Bukola Olapade (The Oracle) — Design Engineer, CTO at Vestitude Partners, Founder of Electpoll (100+ elections), AI Automations Engineer, and Writer of Letters from an Oracle.',
+  description = 'Bukola Olapade ("The Oracle") — Design Engineer, CTO at Vestitude Partners, Founder of Electpoll (100+ elections, HiiL €1,000 Grand Prize), AI & Computer Vision builder (106 GitHub repos), former GDG UI Lead, and essayist.',
+  canonicalUrl = `${SITE_URL}/`,
+  noindex = false,
+  includeStructuredData = true,
 } = Astro.props;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: 'Bukola Olapade — Design Engineer, CTO & Founder',
+      alternateName: ['Olapade', 'Bukola Olusola Olapade', 'The Oracle'],
+      description,
+      inLanguage: 'en',
+      publisher: { '@id': `${SITE_URL}/#person` },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${SITE_URL}/#profilepage`,
+      url: `${SITE_URL}/`,
+      name: title,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#person` },
+      mainEntity: { '@id': `${SITE_URL}/#person` },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+      },
+      dateModified: '2026-12-08',
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#person`,
+      name: 'Bukola Olapade',
+      givenName: 'Bukola',
+      additionalName: 'Olusola',
+      familyName: 'Olapade',
+      alternateName: ['Bukola Olusola Olapade', 'Olapade', 'The Oracle', 'De-ORaCle'],
+      url: `${SITE_URL}/`,
+      image: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/images/portrait.jpg`,
+        caption: 'Bukola Olapade — Design Engineer, CTO & Founder',
+      },
+      email: 'mailto:benjaminolapade@gmail.com',
+      jobTitle: 'Design Engineer & Chief Technology Officer',
+      description:
+        'Nigerian Design Engineer, Chief Technology Officer at Vestitude Partners Ltd, Founder of Electpoll (100+ live elections, HiiL Justice Hackathon €1,000 1st Place Grand Prize), AI & Computer Vision engineer with 106 public GitHub repositories, Mathematics graduate of the University of Ibadan, former Google Developer Groups (GDG UI) Lead (1,000+ students empowered), and author of Letters from an Oracle.',
+      disambiguatingDescription:
+        'Bukola Olapade ("The Oracle" / @De-ORaCle) — Nigerian Design Engineer, CTO at Vestitude Partners, Founder of Electpoll, AI & Computer Vision engineer, University of Ibadan Mathematics alumnus, and Substack essayist framed around Soldier · Poet · King.',
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Vestitude Partners Ltd',
+        url: 'https://vestitudepartnersltd.com',
+      },
+      founder: {
+        '@type': 'Organization',
+        name: 'Electpoll',
+        url: 'https://www.electpoll.com/',
+        description: 'Digital voting and electoral integrity platform with 100+ live elections conducted.',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'University of Ibadan',
+        sameAs: 'https://www.ui.edu.ng/',
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Ibadan',
+        addressRegion: 'Oyo State',
+        addressCountry: 'NG',
+      },
+      nationality: {
+        '@type': 'Country',
+        name: 'Nigeria',
+      },
+      award: [
+        '1st Place Grand Prize (€1,000) — HiiL User-Friendly Justice Hackathon (Lagos, 2023)',
+        '3rd Place — UIRESDEV Gen Z Hackathon (University of Ibadan, 2023)',
+        '90%+ Career Hackathon Win Rate',
+      ],
+      knowsAbout: [
+        'Design Engineering',
+        'Full-Stack Software Architecture',
+        'AI Automations',
+        'Computer Vision',
+        'Spatial Computing',
+        'Product Design & UX Research',
+        'Civic Technology & Digital Voting',
+        'Enterprise Healthcare Financing Systems',
+        'Mathematics & Optimization',
+        'Technical Leadership & Community Building',
+      ],
+      sameAs: [
+        'https://github.com/De-ORaCle',
+        'https://www.linkedin.com/in/bukola-olapade/',
+        'https://oracleswisdom.substack.com',
+        'https://oracle.hashnode.dev',
+        'https://www.behance.net/bukolaolapade',
+        'https://www.electpoll.com/',
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE_URL}/#selected-work`,
+      name: 'Flagship Systems Built by Bukola Olapade',
+      itemListOrder: 'https://schema.org/ItemListOrderAscending',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          item: {
+            '@type': 'SoftwareApplication',
+            name: 'Electpoll',
+            applicationCategory: 'Civic Technology / Digital Voting',
+            url: 'https://www.electpoll.com/',
+            creator: { '@id': `${SITE_URL}/#person` },
+            description:
+              'Digital voting and electoral integrity platform founded and engineered by Bukola Olapade. Conducted 100+ live elections and won 1st Place (€1,000) at the HiiL User-Friendly Justice Hackathon.',
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          item: {
+            '@type': 'SoftwareApplication',
+            name: 'Vestitude Internal Suite & Ecosystem',
+            applicationCategory: 'Enterprise Healthcare Financing ERP & CRM',
+            url: 'https://vestitudepartnersltd.com',
+            creator: { '@id': `${SITE_URL}/#person` },
+            description:
+              'Five interconnected production platforms architected by Bukola Olapade as CTO: Hospital Outreach CRM, Finance & Capital Underwriting ERP, React 19 flagship with native Headless CMS, Medical Equipment Marketplace, and Campaign/Eligibility portals.',
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          item: {
+            '@type': 'SoftwareApplication',
+            name: 'Minion AI',
+            applicationCategory: 'Desktop Productivity AI',
+            operatingSystem: 'Windows, macOS',
+            url: 'https://github.com/De-ORaCle/Minion-AI',
+            creator: { '@id': `${SITE_URL}/#person` },
+            description:
+              '100% offline desktop focus and work-journaling companion built in Python, SQLite WAL, and local Ollama LLMs.',
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 4,
+          item: {
+            '@type': 'SoftwareApplication',
+            name: 'AuraUI',
+            applicationCategory: 'Spatial Computing / Computer Vision',
+            url: 'https://github.com/De-ORaCle/AuraUI',
+            creator: { '@id': `${SITE_URL}/#person` },
+            description:
+              'Touchless gesture-controlled spatial desktop interface and holographic HUD demo recorder built with Python, MediaPipe, and OpenCV.',
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 5,
+          item: {
+            '@type': 'SoftwareApplication',
+            name: 'ShreDDR',
+            applicationCategory: 'Pattern Recognition / OCR',
+            url: 'https://github.com/De-ORaCle/ShreDDR',
+            creator: { '@id': `${SITE_URL}/#person` },
+            description:
+              'Algorithmic reconstruction engine for shredded 1D/2D documents and 3D shards combining OCR, edge-matching, and global optimization.',
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 6,
+          item: {
+            '@type': 'CreativeWork',
+            name: 'Letters from an Oracle',
+            url: 'https://oracleswisdom.substack.com',
+            author: { '@id': `${SITE_URL}/#person` },
+            description:
+              '19 philosophical and cultural essays by Bukola Olapade on systems, power, belief, psychology, and identity.',
+          },
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Who is Bukola Olapade?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Bukola Olapade (Bukola Olusola Olapade, also known as "The Oracle" and @De-ORaCle) is a Nigerian Design Engineer, Chief Technology Officer at Vestitude Partners Ltd, Founder of Electpoll (100+ live elections), AI & Computer Vision engineer, University of Ibadan Mathematics graduate, former Google Developer Groups (GDG UI) Lead, and author of Letters from an Oracle.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What is Bukola Olapade known for?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Bukola Olapade is known for bridging product design, full-stack architecture, and applied AI in one loop — maintaining a 90%+ hackathon win rate (including the €1,000 1st Place Grand Prize at the HiiL User-Friendly Justice Hackathon in Lagos), powering 100+ live elections with Electpoll, architecting a 5-app healthcare financing suite as CTO at Vestitude Partners, shipping 106 public repositories on GitHub, and empowering 1,000+ students through GDG University of Ibadan and TechQuest.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What has Bukola Olapade built?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'His flagship systems include Electpoll (digital voting platform with 100+ elections), the Vestitude Partners 5-app healthcare financing ecosystem (Hospital CRM, Finance ERP, React 19 flagship + headless CMS, Medical Equipment Marketplace, Campaign & Eligibility apps), Minion AI (100% offline Ollama desktop companion), AuraUI (MediaPipe/OpenCV spatial desktop), ShreDDR (1D/2D/3D shredded document reconstructor), Gestura & Devisor (sign-language AI and interview copilot), and Kapoww & Tactico.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What is Bukola Olapade’s "Soldier, Poet, King" philosophy?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Bukola frames his multidisciplinary career around three archetypes: The Soldier (building AI, computer vision, and full-stack systems relentlessly), The Poet (making complex products intuitive through UX design and philosophical writing on Letters from an Oracle), and The King (leading teams, startups, and technical communities with service).',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How can I contact or hire Bukola Olapade?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'You can reach Bukola Olapade directly at benjaminolapade@gmail.com, explore his portfolio and downloadable CVs at https://bukola.olapade.site, review his 106 public repositories at https://github.com/De-ORaCle, or connect on LinkedIn at https://www.linkedin.com/in/bukola-olapade/.',
+          },
+        },
+      ],
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -17,13 +262,63 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      if (window.location.hostname === 'bukolaolapade.netlify.app') {
+        window.location.replace(
+          'https://bukola.olapade.site' +
+            window.location.pathname +
+            window.location.search +
+            window.location.hash
+        );
+      }
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href="https://bukola.olapade.site" />
+    <meta name="author" content="Bukola Olapade" />
+    <meta
+      name="keywords"
+      content="Bukola Olapade, Olapade, Bukola Olusola Olapade, The Oracle, De-ORaCle, Design Engineer, CTO Vestitude Partners, Electpoll Founder, AI Automations Engineer, Computer Vision Engineer Nigeria, Product Designer Ibadan, University of Ibadan Mathematics, GDG UI Lead, Letters from an Oracle"
+    />
+    <meta
+      name="robots"
+      content={noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Bukola Olapade — LLM Context" />
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Bukola Olapade — Full AI Reference Dossier" />
+
+    <!-- Open Graph (LinkedIn, WhatsApp, Discord, Slack, Google Discover) -->
+    <meta property="og:site_name" content="Bukola Olapade" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="profile" />
+    <meta property="profile:first_name" content="Bukola" />
+    <meta property="profile:last_name" content="Olapade" />
+    <meta property="profile:username" content="De-ORaCle" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://bukola.olapade.site" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={OG_IMAGE_URL} />
+    <meta property="og:image:secure_url" content={OG_IMAGE_URL} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Bukola Olapade — Design Engineer, CTO at Vestitude Partners, Founder of Electpoll (100+ Elections, 90%+ Hackathon Win Rate, 106 Public Repos)"
+    />
+
+    <!-- Twitter / X Summary Large Image Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={OG_IMAGE_URL} />
+    <meta
+      name="twitter:image:alt"
+      content="Bukola Olapade — Design Engineer, CTO & Founder | Soldier · Poet · King"
+    />
+
     <meta name="theme-color" content="#EAE6DD" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,6 +327,10 @@ const {
       href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Fragment+Mono:ital@0;1&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap"
       rel="stylesheet"
     />
+
+    {includeStructuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
   </head>
   <body>
     <slot />
